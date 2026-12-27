@@ -1,0 +1,72 @@
+# DRAFT - requires native-speaker/linguist review before recording. Broad IPA per datasets/persian/README.md (q = ق/غ; word-initial ʔ explicit; ː = length, ignored by coverage.py; ezafe written -e / -je). Lines starting with # are comments.
+sentence_id	text_fa	ipa	notes
+fa001	امروز هوا آفتابی است و باد ملایمی می‌وزد.	ʔemruz hævɒ ʔɒftɒbi ʔæst væ bɒd-e mælɒjemi mivæzæd	و read as væ; casual reading may give -o: relabel to actual
+fa002	لطفاً پنجره را باز کنید تا هوای تازه بیاید.	lotfæn pændʒere rɒ bɒz konid tɒ hævɒ-je tɒze bijɒjæd	ezafe after vowel written -je
+fa003	من هر روز صبح یک لیوان شیر گرم می‌نوشم.	mæn hær ruz sobh jek livɒn ʃir-e ɡærm minuʃæm	final h of sobh often weak; ɒn→un possible: livɒn
+fa004	کتابخانه‌ی محله ساعت هشت صبح باز می‌شود.	ketɒbxɒne-je mæhælːe sɒʔæt-e hæʃt-e sobh bɒz miʃævæd	geminate lː (length ignored by counter); formal miʃævæd (colloquial miʃe); ɒn→un possible: ketɒbxɒne
+fa005	برادرم دیروز یک دوچرخه‌ی آبی برای دخترش خرید.	bærɒdæræm diruz jek dotʃærxe-je ʔɒbi bærɒje doxtæræʃ xærid	word-initial glottal stop written explicitly: ʔɒbi
+fa006	غذای این رستوران خوشمزه است ولی قیمتش کمی بالاست.	qæzɒ-je ʔin resturɒn xoʃmæze ʔæst væli qejmætæʃ kæmi bɒlɒst	ق and غ both q; /ej/ = e+j in qejmæt; ɒn→un possible: resturɒn
+fa007	بچه‌ها در حیاط مدرسه با توپ فوتبال بازی می‌کنند.	bætʃːehɒ dær hæjɒt-e mædrese bɒ tup-e futbɒl bɒzi mikonænd	geminate tʃː often degeminated
+fa008	مادربزرگم همیشه برای ما قصه‌های قدیمی تعریف می‌کند.	mɒdærbozorɡæm hæmiʃe bærɒje mɒ qesːehɒ-je qædimi tæʔrif mikonæd	ع in tæʔrif may surface as vowel lengthening; relabel to actual
+fa009	قطار ساعت شش و نیم از ایستگاه حرکت می‌کند.	qætɒr sɒʔæt-e ʃeʃ væ nim ʔæz ʔistɡɒh hærekæt mikonæd	'ʃeʃ væ nim' is often read ʃeʃ-o nim: relabel to actual
+fa010	لطفاً قبل از خروج چراغ‌ها را خاموش کنید.	lotfæn qæbl ʔæz xorudʒ tʃerɒqhɒ rɒ xɒmuʃ konid	
+fa011	این ژاکت پشمی را مادرم برای زمستان بافته است.	ʔin ʒɒkæt-e pæʃmi rɒ mɒdæræm bærɒje zemestɒn bɒfte ʔæst	ʒ; ɒn→un possible: zemestɒn
+fa012	پژوهشگران جوان نتایج کار خود را در همایش ارائه دادند.	pæʒuheʃɡærɒn-e dʒævɒn nætɒjedʒ-e kɒr-e xod rɒ dær hæmɒjeʃ ʔerɒʔe dɒdænd	ʒ; most formal sentence of the set
+fa013	سر کلاس به حرف‌های معلم با دقت گوش بدهید.	sær-e kelɒs be hærfhɒ-je moʔælːem bɒ deqːæt ɡuʃ bedæhid	geminates lː qː
+fa014	مژه‌هایش بلند است و چشم‌هایش رنگ عسل دارد.	moʒehɒjæʃ bolænd ʔæst væ tʃeʃmhɒjæʃ rænɡ-e ʔæsæl dɒræd	ʒ; n before ɡ is [ŋ], transcribed broadly as n
+fa015	برای رزرو اتاق باید با آژانس مسافرتی تماس بگیرید.	bærɒje rezerv-e ʔotɒq bɒjæd bɒ ʔɒʒɒns-e mosɒferæti tæmɒs beɡirid	ʒ
+fa016	این واژه در فرهنگ لغت معنی ویژه‌ای دارد.	ʔin vɒʒe dær færhænɡ-e loqæt mæʔni-je viʒeʔi dɒræd	ʒ ×2; hiatus glottal stop in viʒeʔi
+fa017	ماشین را در گاراژ پارک کردم و پیاده به خانه رفتم.	mɒʃin rɒ dær ɡɒrɒʒ pɒrk kærdæm væ pijɒde be xɒne ræftæm	ʒ; ɒn→un possible: xɒne
+fa018	بعد از شام کمی ژله‌ی توت‌فرنگی خوردیم.	bæʔd ʔæz ʃɒm kæmi ʒele-je tutfærænɡi xordim	ʒ; ع in bæʔd often realised as lengthening
+fa019	دوستم مژده داد که در دانشگاه قبول شده است.	dustæm moʒde dɒd ke dær dɒneʃɡɒh qæbul ʃode ʔæst	ʒ
+fa020	لطفاً یک فنجان قهوه‌ی تلخ بدون شکر برایم بیاورید.	lotfæn jek fendʒɒn qæhve-je tælx bedun-e ʃekær bærɒjæm bijɒværid	ɒn→un possible: fendʒɒn
+fa021	فروشگاه سر کوچه تا ساعت ده شب باز است.	foruʃɡɒh-e sær-e kutʃe tɒ sɒʔæt-e dæh-e ʃæb bɒz ʔæst	
+fa022	پدرم هر جمعه صبح در پارک نزدیک خانه می‌دود.	pedæræm hær dʒomʔe sobh dær pɒrk-e næzdik-e xɒne midævæd	ɒn→un possible: xɒne
+fa023	اگر باران ببارد، پیک‌نیک را به هفته‌ی بعد موکول می‌کنیم.	ʔæɡær bɒrɒn bebɒræd piknik rɒ be hæfte-je bæʔd mowkul mikonim	/ow/ = o+w in mowkul; ɒn→un possible: bɒrɒn
+fa024	تلفن همراهم شارژ ندارد؛ می‌توانم از گوشی شما استفاده کنم؟	telefon-e hæmrɒhæm ʃɒrʒ nædɒræd mitævɒnæm ʔæz ɡuʃi-je ʃomɒ ʔestefɒde konæm	ʒ; formal mitævɒnæm (colloquial mitunæm)
+fa025	آشپزخانه بوی نان تازه و دارچین می‌دهد.	ʔɒʃpæzxɒne bu-je nɒn-e tɒze væ dɒrtʃin midæhæd	ɒn→un possible: ʔɒʃpæzxɒne, nɒn
+fa026	خواهرم در یک شرکت کوچک به عنوان طراح کار می‌کند.	xɒhæræm dær jek ʃerkæt-e kutʃæk be ʔonvɒn-e tærːɒh kɒr mikonæd	خوا = xɒ (silent و)
+fa027	ما تابستان گذشته با خانواده به شمال سفر کردیم.	mɒ tɒbestɒn-e ɡozæʃte bɒ xɒnevɒde be ʃomɒl sæfær kærdim	ɒn→un possible: tɒbestɒn
+fa028	نوزاد همسایه تمام شب گریه می‌کرد و نخوابید.	nowzɒd-e hæmsɒje tæmɒm-e ʃæb ɡerje mikærd væ næxɒbid	/ow/ in nowzɒd
+fa029	برای پختن این کیک به سه تخم‌مرغ و یک پیمانه آرد نیاز داریم.	bærɒje poxtæn-e ʔin kejk be se toxm-e-morq væ jek pejmɒne ʔɒrd nijɒz dɒrim	/ej/ in kejk, pejmɒne; compound with internal ezafe
+fa030	فردا صبح زود باید برای تمدید گذرنامه به اداره بروم.	færdɒ sobh-e zud bɒjæd bærɒje tæmdid-e ɡozærnɒme be ʔedɒre berævæm	formal berævæm (colloquial beræm)
+fa031	هوای پاییز خنک است و برگ درختان زرد شده‌اند.	hævɒ-je pɒjiz xonæk ʔæst væ bærɡ-e deræxtɒn zærd ʃodeʔænd	
+fa032	لطفاً آهسته‌تر صحبت کنید تا همه متوجه شوند.	lotfæn ʔɒhestetær sohbæt konid tɒ hæme motevædʒːeh ʃævænd	geminate dʒː
+fa033	من چای را با کمی نبات و لیمو دوست دارم.	mæn tʃɒj rɒ bɒ kæmi næbɒt væ limu dust dɒræm	
+fa034	ساختمان جدید دانشکده چهار طبقه و یک آسانسور دارد.	sɒxtemɒn-e dʒædid-e dɒneʃkæde tʃæhɒr tæbæqe væ jek ʔɒsɒnsor dɒræd	formal tʃæhɒr (colloquial tʃɒr); ɒn→un possible: sɒxtemɒn
+fa035	ببخشید، می‌دانید نزدیک‌ترین داروخانه به اینجا کجاست؟	bebæxʃid midɒnid næzdiktærin dɒruxɒne be ʔindʒɒ kodʒɒst	ɒn→un possible: midɒnid, dɒruxɒne
+fa036	روی میز آشپزخانه یک ظرف پر از سیب و پرتقال است.	ru-je miz-e ʔɒʃpæzxɒne jek zærf-e por ʔæz sib væ porteqɒl ʔæst	
+fa037	او هر شب قبل از خواب چند صفحه کتاب می‌خواند.	ʔu hær ʃæb qæbl ʔæz xɒb tʃænd sæfhe ketɒb mixɒnæd	ɒn→un possible: mixɒnæd
+fa038	کفش‌هایم خیس شده‌اند چون زیر باران راه رفتم.	kæfʃhɒjæm xis ʃodeʔænd tʃun zir-e bɒrɒn rɒh ræftæm	ɒn→un possible: bɒrɒn
+fa039	ورزش منظم به سلامت قلب و ذهن کمک می‌کند.	værzeʃ-e monæzːæm be sælɒmæt-e qælb væ zehn komæk mikonæd	
+fa040	بلیت سینما را از طریق اینترنت خریدم و در صف نایستادم.	belit-e sinæmɒ rɒ ʔæz tæriq-e ʔinternet xæridæm væ dær sæf næjistɒdæm	
+fa041	باغچه‌ی حیاط پر از گل‌های سرخ و یاس است.	bɒqtʃe-je hæjɒt por ʔæz ɡolhɒ-je sorx væ jɒs ʔæst	q+tʃ cluster
+fa042	ظرف‌ها را بشویید و در کابینت بالایی بگذارید.	zærfhɒ rɒ beʃujid væ dær kɒbinet-e bɒlɒji beɡozɒrid	
+fa043	اتوبوس امروز ده دقیقه دیرتر از همیشه رسید.	ʔotobus ʔemruz dæh dæqiqe dirtær ʔæz hæmiʃe resid	
+fa044	خیلی ممنون، از کمک شما واقعاً سپاسگزارم.	xejli mæmnun ʔæz komæk-e ʃomɒ vɒqeʔæn sepɒsɡozɒræm	/ej/ in xejli
+fa045	در فصل زمستان جاده‌های کوهستانی گاهی بسته می‌شوند.	dær fæsl-e zemestɒn dʒɒdehɒ-je kuhestɒni ɡɒhi bæste miʃævænd	ɒn→un possible: zemestɒn, kuhestɒni
+fa046	پسرم دوست دارد وقتی بزرگ شد خلبان شود.	pesæræm dust dɒræd væqti bozorɡ ʃod xælæbɒn ʃævæd	ɒn→un possible: xælæbɒn
+fa047	لطفاً شماره‌ی تلفن خود را روی این برگه بنویسید.	lotfæn ʃomɒre-je telefon-e xod rɒ ru-je ʔin bærɡe benevisid	
+fa048	گربه‌ی کوچک زیر صندلی آشپزخانه خوابیده است.	ɡorbe-je kutʃæk zir-e sændæli-je ʔɒʃpæzxɒne xɒbide ʔæst	ezafe after i written -je
+fa049	امسال تصمیم گرفته‌ام زبان انگلیسی را بهتر یاد بگیرم.	ʔemsɒl tæsmim ɡerefteʔæm zæbɒn-e ʔenɡelisi rɒ behtær jɒd beɡiræm	ɒn→un possible: zæbɒn
+fa050	نان سنگک داغ را با پنیر و گردو خوردیم.	nɒn-e sænɡæk-e dɒq rɒ bɒ pænir væ ɡerdu xordim	ɒn→un possible: nɒn
+fa051	مهمان‌ها ساعت هفت می‌رسند و شام را با هم می‌خوریم.	mehmɒnhɒ sɒʔæt-e hæft miresænd væ ʃɒm rɒ bɒ hæm mixorim	ɒn→un possible: mehmɒnhɒ
+fa052	صدای تلویزیون را کم کنید، بچه خوابیده است.	sedɒ-je televizijon rɒ kæm konid bætʃːe xɒbide ʔæst	televizijon also read televizijun
+fa053	آب و هوای این شهر در بهار بسیار دلپذیر است.	ʔɒb væ hævɒ-je ʔin ʃæhr dær bæhɒr besjɒr delpæzir ʔæst	'ʔɒb væ hævɒ' often read ʔɒb-o hævɒ: relabel to actual
+fa054	قبل از رانندگی کمربند ایمنی خود را ببندید.	qæbl ʔæz rɒnændeɡi kæmærbænd-e ʔimeni-je xod rɒ bebændid	
+fa055	دیشب تا دیروقت فیلم دیدیم و صبح خواب ماندیم.	diʃæb tɒ dirvæqt film didim væ sobh xɒb mɒndim	
+fa056	این پیراهن آبی را در اندازه‌ی بزرگ‌تر هم دارید؟	ʔin pirɒhæn-e ʔɒbi rɒ dær ʔændɒze-je bozorɡtær hæm dɒrid	question intonation
+fa057	پیژامه‌ی نخی برای خواب در تابستان راحت‌تر است.	piʒɒme-je næxi bærɒje xɒb dær tɒbestɒn rɒhættær ʔæst	ʒ; ɒn→un possible: tɒbestɒn
+fa058	ژانویه در بسیاری از کشورها سردترین ماه سال است.	ʒɒnvije dær besjɒri ʔæz keʃværhɒ særdtærin mɒh-e sɒl ʔæst	ʒ
+fa059	نوه‌ام با مداد رنگی یک خورشید بزرگ کشید.	næveʔæm bɒ medɒd-e rænɡi jek xorʃid-e bozorɡ keʃid	
+fa060	همکارم برای ناهار یک ساندویچ مرغ و نوشابه سفارش داد.	hæmkɒræm bærɒje nɒhɒr jek sɒndevitʃ-e morq væ nuʃɒbe sefɒreʃ dɒd	
+fa061	کلید در را زیر گلدان کنار پله گذاشته‌ام.	kelid-e dær rɒ zir-e ɡoldɒn-e kenɒr-e pelːe ɡozɒʃteʔæm	ɒn→un possible: goldɒn
+fa062	آیا می‌توانید مسیر ایستگاه مترو را به من نشان دهید؟	ʔɒjɒ mitævɒnid mæsir-e ʔistɡɒh-e metro rɒ be mæn neʃɒn dæhid	formal mitævɒnid (colloquial mitunid)
+fa063	هفته‌ی آینده جشن تولد پدربزرگم در باغ برگزار می‌شود.	hæfte-je ʔɒjænde dʒæʃn-e tævælːod-e pedærbozorɡæm dær bɒq bærɡozɒr miʃævæd	
+fa064	موهایش را کوتاه کرده و عینک تازه‌ای خریده است.	muhɒjæʃ rɒ kutɒh kærde væ ʔejnæk-e tɒzeʔi xæride ʔæst	/ej/ in ʔejnæk
+fa065	ما معمولاً جمعه‌ها به دیدن پدربزرگ و مادربزرگ می‌رویم.	mɒ mæʔmulæn dʒomʔehɒ be didæn-e pedærbozorɡ væ mɒdærbozorɡ mirævim	
+fa066	صبحانه‌ی امروز نان، پنیر، گوجه و خیار بود.	sobhɒne-je ʔemruz nɒn pænir ɡowdʒe væ xijɒr bud	/ow/ in gowdʒe; list intonation
+fa067	سرعت اینترنت خانه امشب خیلی کند است.	sorʔæt-e ʔinternet-e xɒne ʔemʃæb xejli kond ʔæst	ɒn→un possible: xɒne
+fa068	روشن کردن چراغ مطالعه چشم‌ها را کمتر خسته می‌کند.	rowʃæn kærdæn-e tʃerɒq-e motɒleʔe tʃeʃmhɒ rɒ kæmtær xæste mikonæd	/ow/ in rowʃæn
+fa069	فرزندانم هفته‌ای دو بار به کلاس ویولن می‌روند.	færzændɒnæm hæfteʔi do bɒr be kelɒs-e vijolon mirævænd	
+fa070	فیلم دیشب آن‌قدر خنده‌دار بود که همه با صدای بلند خندیدیم.	film-e diʃæb ʔɒnqædr xændedɒr bud ke hæme bɒ sedɒ-je bolænd xændidim	ɒn→un possible: ʔɒnqædr

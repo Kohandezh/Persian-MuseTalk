@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ارزیابی کیفیت ویدیو</title>
+<!--
+  Persian-MuseTalk KPI-06 MOS rating app. Self-contained: no external scripts,
+  styles or fonts. Open via a local web server (python -m http.server) or
+  directly from disk (file://, then pick the manifest file).
+  Result format: persian-musetalk-mos-result/1 (read by benchmarks/mos/analyze_mos.py).
+-->
+<style>
+:root {
+  --bg: #f3f3f1;
+  --surface: #ffffff;
+  --text: #1b1b1b;
+  --muted: #474747;
+  --line: #b9b9b4;
+  --accent: #0a55a3;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4eef9;
+  --danger: #9b1717;
+  --danger-soft: #fbeaea;
+  --ok: #1b6530;
+  --focus: #b04500;
+  --stage: #808080;          /* neutral mid-grey surround (viewing conditions) */
+  --radius: 12px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Vazirmatn", "B Nazanin", Tahoma, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+.wrap { max-width: 780px; margin: 0 auto; padding: 16px 16px 40px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  flex-wrap: wrap; padding: 4px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.brand { font-weight: 700; }
+.who { color: var(--muted); font-size: .95rem; }
+.who bdi { font-family: Tahoma, sans-serif; }
+h1, h2 { line-height: 1.5; margin: .25rem 0 1rem; }
+h1 { font-size: 1.45rem; }
+h2 { font-size: 1.25rem; }
+h1:focus, h2:focus { outline: none; }
+h1:focus-visible, h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+p { margin: .5rem 0 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 16px; }
+.help { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.field { margin-bottom: 18px; }
+label.lbl { display: block; font-weight: 700; margin-bottom: 6px; }
+input[type="text"], textarea {
+  font: inherit; width: 100%; padding: 10px 12px; border: 2px solid var(--line);
+  border-radius: 10px; background: var(--surface); color: var(--text);
+}
+input[type="text"] { font-family: Tahoma, sans-serif; letter-spacing: .05em; max-width: 320px; }
+input[type="file"] { font: inherit; max-width: 100%; }
+textarea { min-height: 72px; resize: vertical; }
+button {
+  font: inherit; font-weight: 700; min-height: 46px; padding: .45rem 1.3rem;
+  border-radius: 10px; border: 2px solid var(--accent); background: var(--accent);
+  color: var(--accent-ink); cursor: pointer;
+}
+button.secondary { background: var(--surface); color: var(--accent); }
+button.link { background: none; border: none; color: var(--accent); text-decoration: underline;
+  padding: .25rem .25rem; min-height: 44px; font-weight: 400; }
+button:disabled { background: #dcdcd8; border-color: #dcdcd8; color: #555; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger);
+  border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.notice { background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
+.scale-list { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 4px; }
+.scale-list li { padding: 2px 10px; border-inline-start: 4px solid var(--accent); }
+ul.plain { padding-inline-start: 1.25rem; }
+details { margin: 8px 0 16px; }
+summary { cursor: pointer; color: var(--accent); min-height: 44px; display: list-item; padding: 8px 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+.check input { width: 22px; height: 22px; margin-top: 6px; flex: none; accent-color: var(--accent); }
+
+/* rating screen */
+.banner { background: #fff6e0; border: 1px solid #b07a00; color: #4a3300; border-radius: 10px;
+  padding: 8px 14px; margin-bottom: 12px; }
+.progress-row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 8px; flex-wrap: wrap; }
+progress { width: 100%; height: 10px; accent-color: var(--accent); margin-bottom: 14px; }
+.stage { background: var(--stage); border-radius: var(--radius); padding: 12px; }
+video { display: block; width: 100%; max-height: 62vh; background: #000; border-radius: 6px; }
+.player-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0 6px; }
+.status { color: var(--muted); }
+.status.ok { color: var(--ok); font-weight: 700; }
+fieldset.q { border: 1px solid var(--line); border-radius: var(--radius); margin: 0 0 14px;
+  padding: 10px 14px 14px; background: var(--surface); }
+fieldset.q legend { font-weight: 700; padding: 0 6px; }
+fieldset.q .qtext { margin: 0 0 10px; color: var(--muted); }
+.opts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.opt { position: relative; display: block; }
+.opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0;
+  cursor: pointer; }
+.opt span { display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 52px; padding: 6px 4px; border: 2px solid var(--line); border-radius: 10px;
+  background: var(--surface); }
+.opt input:checked + span { background: var(--accent); border-color: var(--accent);
+  color: var(--accent-ink); font-weight: 700; }
+.opt input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.opt:hover input:not(:disabled) + span { border-color: var(--accent); }
+fieldset.q:disabled { background: #f7f7f5; }
+fieldset.q:disabled .opt span { color: #6b6b6b; border-style: dashed; }
+fieldset.q:disabled .opt input { cursor: not-allowed; }
+.footer { margin-top: 26px; padding-top: 10px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .9rem; display: flex; gap: 8px 16px; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .card { padding: 16px; }
+  .opts { grid-template-columns: 1fr; gap: 6px; }
+  .opt span { justify-content: flex-start; padding: 6px 16px; min-height: 46px; }
+  .actions button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">ارزیابی کیفیت ویدیوهای گفتار فارسی</div>
+    <div class="who" id="who" hidden>کد ارزیاب: <bdi id="who-code"></bdi></div>
+  </div>
+
+  <main id="main">
+    <!-- 1. rater code + manifest -->
+    <section id="scr-start" aria-labelledby="h-start">
+      <h1 id="h-start" tabindex="-1">به ارزیابی خوش آمدید</h1>
+      <div class="card">
+        <p>در این ارزیابی چند ویدیوی کوتاه از چهرهٔ گوینده‌هایی که فارسی صحبت می‌کنند را می‌بینید و به کیفیت هر ویدیو امتیاز می‌دهید.</p>
+        <form id="start-form" novalidate>
+          <div class="field">
+            <label class="lbl" for="code">کد ارزیاب</label>
+            <input type="text" id="code" name="code" dir="ltr" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" required
+                   aria-describedby="code-help">
+            <p class="help" id="code-help">کدی که هماهنگ‌کنندهٔ مطالعه به شما داده است (مثلاً <bdi dir="ltr">R07-K3QF</bdi>). نام، ایمیل یا هیچ اطلاعات شخصی دیگری وارد نکنید.</p>
+          </div>
+          <div class="field" id="picker-field">
+            <label class="lbl" for="manifest-file">فایل برنامهٔ ارزیابی (manifest)</label>
+            <input type="file" id="manifest-file" accept=".json,application/json"
+                   aria-describedby="manifest-help">
+            <p class="help" id="manifest-help">اگر این صفحه را مستقیماً از روی رایانه باز کرده‌اید، فایل هم‌نام با کد خود را از پوشهٔ <bdi dir="ltr">manifests</bdi> انتخاب کنید.</p>
+          </div>
+          <details id="media-help">
+            <summary>ویدیوها پخش نمی‌شوند؟</summary>
+            <div class="field">
+              <label class="lbl" for="media-dir">انتخاب پوشهٔ ویدیوها (<bdi dir="ltr">media</bdi>)</label>
+              <input type="file" id="media-dir" webkitdirectory multiple
+                     aria-describedby="media-dir-help">
+              <p class="help" id="media-dir-help">در برخی مرورگرها، وقتی صفحه از روی رایانه باز می‌شود، ویدیوها فقط پس از انتخاب پوشهٔ <bdi dir="ltr">media</bdi> پخش می‌شوند.</p>
+              <p class="help" id="media-dir-status" role="status"></p>
+            </div>
+          </details>
+          <div class="error" id="start-error" role="alert" hidden></div>
+          <div class="actions">
+            <button type="submit" id="start-btn">ادامه</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. consent + instructions -->
+    <section id="scr-consent" aria-labelledby="h-consent" hidden>
+      <h1 id="h-consent" tabindex="-1">توضیحات و رضایت‌نامه</h1>
+      <div class="card">
+        <h2>این ارزیابی دربارهٔ چیست؟</h2>
+        <p>شما تعدادی ویدیوی کوتاه (حدود ۸ تا ۱۲ ثانیه) از چهرهٔ گوینده‌ای که فارسی صحبت می‌کند می‌بینید. برخی ویدیوها ضبط واقعی و برخی با رایانه پردازش یا ساخته شده‌اند؛ به شما گفته نمی‌شود کدام. زمان تقریبی: <strong id="est-minutes"></strong> دقیقه، با امکان استراحت.</p>
+        <h2>چگونه ارزیابی کنم؟</h2>
+        <ul class="plain">
+          <li>در محیطی آرام باشید و ترجیحاً از هدفون استفاده کنید. صدا را در حد راحت تنظیم کنید.</li>
+          <li>هر ویدیو را تا انتها (با صدا) ببینید؛ پرسش‌ها پس از پایان ویدیو فعال می‌شوند. می‌توانید ویدیو را دوباره پخش کنید.</li>
+          <li>به سه پرسش پاسخ دهید: کیفیت کلی و طبیعی بودن، هماهنگی لب با گفتار، و کیفیت تصویر.</li>
+          <li>پاسخ درست یا غلط وجود ندارد؛ برداشت خودتان را ثبت کنید. هر ویدیو را جداگانه و بدون مقایسه با ویدیوی قبلی بسنجید.</li>
+        </ul>
+        <p>مقیاس امتیازدهی:</p>
+        <ul class="scale-list">
+          <li>۵ عالی</li>
+          <li>۴ خوب</li>
+          <li>۳ متوسط</li>
+          <li>۲ ضعیف</li>
+          <li>۱ بد</li>
+        </ul>
+        <h2>حریم خصوصی و داوطلبانه بودن</h2>
+        <ul class="plain">
+          <li>شرکت شما داوطلبانه است و هر زمان می‌توانید بدون ذکر دلیل دست بکشید.</li>
+          <li>هیچ نام، ایمیل، صدا یا تصویری از شما ثبت نمی‌شود. فقط کد ارزیاب، امتیازها، توضیحات اختیاری، زمان‌ها، تعداد پخش هر ویدیو و نوع مرورگر و اندازهٔ صفحه (برای کنترل کیفیت) ذخیره می‌شود.</li>
+          <li>پیشرفت شما فقط در همین مرورگر ذخیره می‌شود تا بتوانید بعداً ادامه دهید. در پایان، فایل نتایج را دانلود و برای هماهنگ‌کننده ارسال می‌کنید.</li>
+          <li>نتایج فقط به‌صورت تجمیعی و بدون شناسایی افراد گزارش می‌شود.</li>
+        </ul>
+        <div class="check">
+          <input type="checkbox" id="consent-box">
+          <label for="consent-box">توضیحات بالا را خواندم، دست‌کم ۱۸ سال دارم و با شرکت در این ارزیابی موافقم.</label>
+        </div>
+        <div class="actions">
+          <button type="button" id="consent-btn" disabled>شروع نمونهٔ آموزشی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. rating (training and main items) -->
+    <section id="scr-rate" aria-labelledby="h-rate" hidden>
+      <div class="banner" id="training-banner" hidden>
+        <strong>نمونهٔ آموزشی.</strong> این پاسخ در نتایج محاسبه نمی‌شود. از آن برای تنظیم صدا و آشنایی با روش استفاده کنید.
+      </div>
+      <div class="progress-row">
+        <h1 id="h-rate" tabindex="-1"></h1>
+        <span class="help" id="save-state" aria-live="polite"></span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-labelledby="h-rate"></progress>
+      <div class="stage">
+        <video id="vid" playsinline preload="auto" disablepictureinpicture
+               controlslist="nodownload noplaybackrate nofullscreen noremoteplayback"
+               aria-describedby="play-status"></video>
+      </div>
+      <div class="player-row">
+        <button type="button" id="play-btn">▶ پخش ویدیو</button>
+        <span class="status" id="play-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="error" id="media-error" role="alert" hidden>
+        ویدیو بارگذاری نشد. دوباره تلاش کنید؛ اگر صفحه را از روی رایانه باز کرده‌اید، پوشهٔ <bdi dir="ltr">media</bdi> را از صفحهٔ نخست انتخاب کنید یا با هماهنگ‌کننده تماس بگیرید.
+        <div class="actions"><button type="button" class="secondary" id="retry-btn">تلاش دوباره</button></div>
+      </div>
+      <form id="rate-form" novalidate>
+        <div id="questions"></div>
+        <div class="field">
+          <label class="lbl" for="comment">توضیح (اختیاری)</label>
+          <textarea id="comment" maxlength="1000" aria-describedby="comment-help"></textarea>
+          <p class="help" id="comment-help">اگر نکتهٔ خاصی دیدید یا شنیدید (مثلاً تأخیر صدا، لرزش تصویر)، بنویسید. اطلاعات شخصی ننویسید.</p>
+        </div>
+        <p class="help" id="next-help"></p>
+        <div class="actions">
+          <button type="submit" id="next-btn" disabled>ثبت و ادامه</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 4. break / transition -->
+    <section id="scr-pause" aria-labelledby="h-pause" hidden>
+      <h1 id="h-pause" tabindex="-1"></h1>
+      <div class="card">
+        <p id="pause-text"></p>
+        <div class="actions"><button type="button" id="pause-btn">ادامه</button></div>
+      </div>
+    </section>
+
+    <!-- 5. finished -->
+    <section id="scr-done" aria-labelledby="h-done" hidden>
+      <h1 id="h-done" tabindex="-1">سپاس از همکاری شما</h1>
+      <div class="card">
+        <p>ارزیابی به پایان رسید. لطفاً فایل نتایج را دانلود کنید و همان‌طور که هماهنگ‌کننده گفته است برای او بفرستید. تا زمانی که فایل را نفرستاده‌اید این صفحه را پاک نکنید.</p>
+        <div class="actions"><button type="button" id="download-btn">دانلود فایل نتایج</button></div>
+        <p class="help" id="download-name"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer" id="footer" hidden>
+    <span id="storage-state" role="status"></span>
+    <button type="button" class="link" id="backup-btn">دانلود پشتیبان پاسخ‌ها تا این لحظه</button>
+  </div>
+  <noscript><p class="error">برای این ارزیابی باید جاوااسکریپت مرورگر فعال باشد.</p></noscript>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var APP_VERSION = '1.0.0';
+  var RESULT_FORMAT = 'persian-musetalk-mos-result/1';
+  var MANIFEST_FORMAT = 'persian-musetalk-mos-manifest/1';
+  var MIN_COVERAGE = 0.95;      // share of the clip that must actually be played
+  var SECONDS_PER_ITEM = 30;    // for the duration estimate only
+
+  // ACR 1-5 (ITU-T P.800 / P.910 category labels in Persian), best first.
+  var SCALE = [
+    [5, '۵ عالی'],
+    [4, '۴ خوب'],
+    [3, '۳ متوسط'],
+    [2, '۲ ضعیف'],
+    [1, '۱ بد']
+  ];
+  var QUESTIONS = [
+    { id: 'overall', title: 'کیفیت کلی و طبیعی بودن',
+      text: 'به‌طور کلی، کیفیت این ویدیو و طبیعی بودن چهره و گفتار گوینده را چگونه ارزیابی می‌کنید؟' },
+    { id: 'lipsync', title: 'هماهنگی لب با گفتار',
+      text: 'حرکت لب‌ها و دهان تا چه اندازه با صدای گفتار هماهنگ است؟' },
+    { id: 'visual', title: 'کیفیت تصویر',
+      text: 'کیفیت تصویر چهره (وضوح، نبودِ تاری، لرزش، لکه یا اعوجاج) چگونه است؟' }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var S = { manifest: null, state: null, storageOk: true, storageKey: null,
+            mediaFiles: null, mediaUrls: {}, current: null, source: null };
+
+  // ------------------------------------------------------------ helpers
+  function now() { return new Date().toISOString(); }
+  function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.charAt(+d); }); }
+  function normCode(s) {
+    s = String(s || '')
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[‐-―−_]/g, '-')
+      .replace(/\s+/g, '')
+      .toUpperCase();
+    var m = /^R(\d{2})([A-Z0-9]{4})$/.exec(s);
+    return m ? 'R' + m[1] + '-' + m[2] : s;
+  }
+  function randomId() {
+    var a = new Uint8Array(16);
+    try { (window.crypto || window.msCrypto).getRandomValues(a); }
+    catch (e) { for (var i = 0; i < a.length; i++) { a[i] = Math.floor(Math.random() * 256); } }
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function show(id) {
+    ['scr-start', 'scr-consent', 'scr-rate', 'scr-pause', 'scr-done'].forEach(function (s) {
+      $(s).hidden = (s !== id);
+    });
+    var h = $(id).querySelector('h1');
+    if (h) { try { h.focus({ preventScroll: false }); } catch (e) { h.focus(); } }
+    window.scrollTo(0, 0);
+  }
+  function setError(el, msg) { el.textContent = msg || ''; el.hidden = !msg; }
+
+  // ------------------------------------------------------------ storage
+  function save() {
+    if (!S.state) { return; }
+    S.state.updated_at = now();
+    try {
+      window.localStorage.setItem(S.storageKey, JSON.stringify(S.state));
+      S.storageOk = true;
+    } catch (e) {
+      S.storageOk = false;
+    }
+    renderStorageState();
+  }
+  function loadSaved() {
+    try {
+      var raw = window.localStorage.getItem(S.storageKey);
+      if (!raw) { return null; }
+      var st = JSON.parse(raw);
+      if (st && st.format === RESULT_FORMAT && st.manifest_id === S.manifest.manifest_id &&
+          st.items && st.items.length === S.manifest.items.length) { return st; }
+    } catch (e) { /* storage unavailable or corrupt: start fresh */ }
+    return null;
+  }
+  function renderStorageState() {
+    $('storage-state').textContent = S.storageOk
+      ? 'پاسخ‌ها به‌طور خودکار در این مرورگر ذخیره می‌شوند.'
+      : 'ذخیرهٔ خودکار در این مرورگر ممکن نیست؛ صفحه را نبندید و در پایان حتماً فایل نتایج را دانلود کنید.';
+  }
+
+  // ------------------------------------------------------------ manifest
+  function validateManifest(m) {
+    if (!m || m.format !== MANIFEST_FORMAT) { return 'فایل انتخاب‌شده برنامهٔ ارزیابی معتبر نیست.'; }
+    if (!m.manifest_id || !Array.isArray(m.items) || !m.items.length || !Array.isArray(m.training)) {
+      return 'برنامهٔ ارزیابی ناقص است.';
+    }
+    var all = m.items.concat(m.training);
+    for (var i = 0; i < all.length; i++) {
+      if (!all[i] || typeof all[i].item_id !== 'string' || typeof all[i].src !== 'string') {
+        return 'برنامهٔ ارزیابی ناقص است.';
+      }
+    }
+    return '';
+  }
+  function manifestUrl(code) {
+    var p = null;
+    try { p = new URLSearchParams(window.location.search).get('manifest'); } catch (e) { p = null; }
+    // Only same-origin relative paths are accepted.
+    if (p && !/^[a-z][a-z0-9+.\-]*:/i.test(p) && p.indexOf('//') !== 0) { return p; }
+    return 'manifests/' + encodeURIComponent(code) + '.json';
+  }
+  function readFile(file) {
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(String(r.result)); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsText(file, 'utf-8');
+    });
+  }
+
+  function onStart(ev) {
+    ev.preventDefault();
+    var err = $('start-error');
+    setError(err, '');
+    var code = normCode($('code').value);
+    if (!code) { setError(err, 'لطفاً کد ارزیاب را وارد کنید.'); $('code').focus(); return; }
+    var file = $('manifest-file').files && $('manifest-file').files[0];
+    var isHttp = /^https?:$/.test(window.location.protocol);
+    var p;
+    if (file) {
+      S.source = 'file-picker';
+      p = readFile(file).then(JSON.parse);
+    } else if (isHttp) {
+      S.source = 'fetch';
+      p = fetch(manifestUrl(code), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) { throw new Error('http ' + r.status); }
+        return r.json();
+      });
+    } else {
+      setError(err, 'صفحه از روی رایانه باز شده است؛ لطفاً فایل برنامهٔ ارزیابی (manifest) را انتخاب کنید.');
+      $('manifest-file').focus();
+      return;
+    }
+    $('start-btn').disabled = true;
+    p.then(function (m) {
+      var problem = validateManifest(m);
+      if (problem) { throw { user: problem }; }
+      if (m.rater_code && normCode(m.rater_code) !== code) {
+        throw { user: 'این برنامهٔ ارزیابی متعلق به کد دیگری است. کد یا فایل را بررسی کنید.' };
+      }
+      begin(m, code);
+    }).catch(function (e) {
+      if (e && e.user) { setError(err, e.user); }
+      else if (S.source === 'fetch') {
+        setError(err, 'برنامهٔ ارزیابی برای این کد پیدا نشد. کد را بررسی کنید یا فایل manifest را دستی انتخاب کنید.');
+      } else {
+        setError(err, 'فایل انتخاب‌شده خوانده نشد یا JSON معتبر نیست.');
+      }
+    }).then(function () { $('start-btn').disabled = false; });
+  }
+
+  // ------------------------------------------------------------ session
+  function blankItem(it, i) {
+    return { item_id: it.item_id, position: i + 1, ratings: {}, comment: '',
+             play_count: 0, ended_count: 0, played_to_end: false, playback_coverage: null,
+             media_duration_s: null, media_errors: 0, shown_at: null, first_play_at: null,
+             first_end_at: null, rated_at: null, time_on_item_ms: null };
+  }
+  function newState(m, code) {
+    var scr = window.screen || {};
+    return {
+      format: RESULT_FORMAT, app_version: APP_VERSION,
+      study_id: m.study_id || '', manifest_id: m.manifest_id, rater_code: code,
+      session_id: randomId(), started_at: now(), updated_at: now(),
+      finished_at: null, completed: false, resumed_count: 0,
+      consent: { given: false, at: null },
+      phase: 'consent', training_index: 0, index: 0,
+      environment: {
+        user_agent: navigator.userAgent, language: navigator.language || '',
+        screen: { w: scr.width || null, h: scr.height || null, dpr: window.devicePixelRatio || 1 },
+        viewport: { w: window.innerWidth, h: window.innerHeight },
+        page_protocol: window.location.protocol, manifest_source: S.source
+      },
+      breaks: [],
+      training: m.training.map(blankItem),
+      items: m.items.map(blankItem)
+    };
+  }
+  function begin(m, code) {
+    S.manifest = m;
+    S.storageKey = 'persian-musetalk-mos:' + (m.study_id || '') + ':' + m.manifest_id + ':' + code;
+    var saved = loadSaved();
+    if (saved) {
+      S.state = saved;
+      S.state.resumed_count = (S.state.resumed_count || 0) + 1;
+    } else {
+      S.state = newState(m, code);
+    }
+    $('who-code').textContent = code;
+    $('who').hidden = false;
+    $('footer').hidden = false;
+    save();
+    $('est-minutes').textContent = fa(Math.max(1, Math.round(
+      (m.items.length + m.training.length) * SECONDS_PER_ITEM / 60)));
+    route();
+  }
+  function route() {
+    var st = S.state;
+    if (st.phase === 'consent') { show('scr-consent'); return; }
+    if (st.phase === 'training') {
+      if (st.training_index >= S.manifest.training.length) { st.phase = 'training_done'; save(); route(); return; }
+      showItem('training', st.training_index); return;
+    }
+    if (st.phase === 'training_done') {
+      showPause('پایان بخش آموزشی',
+        'اکنون بخش اصلی آغاز می‌شود. پاسخ‌های این بخش در نتایج محاسبه می‌شوند. هر ویدیو را کامل ببینید و سپس امتیاز دهید.',
+        'شروع ارزیابی اصلی', function () { st.phase = 'test'; save(); route(); });
+      return;
+    }
+    if (st.phase === 'break') {
+      var done = st.index, total = S.manifest.items.length;
+      showPause('استراحت کوتاه',
+        fa(done) + ' ویدیو از ' + fa(total) + ' را ارزیابی کرده‌اید. چند لحظه استراحت کنید و هر وقت آماده بودید ادامه دهید. پاسخ‌های شما ذخیره شده است.',
+        'ادامهٔ ارزیابی', function () {
+          var b = st.breaks[st.breaks.length - 1];
+          if (b && !b.ended_at) { b.ended_at = now(); }
+          st.phase = 'test'; save(); route();
+        });
+      return;
+    }
+    if (st.phase === 'test') {
+      if (st.index >= S.manifest.items.length) { finish(); return; }
+      showItem('test', st.index); return;
+    }
+    show('scr-done');
+    $('download-name').textContent = 'نام فایل: ' + fileName();
+  }
+  function showPause(title, text, btn, fn) {
+    $('h-pause').textContent = title;
+    $('pause-text').textContent = text;
+    $('pause-btn').textContent = btn;
+    $('pause-btn').onclick = fn;
+    show('scr-pause');
+  }
+  function finish() {
+    var st = S.state;
+    st.completed = true;
+    st.finished_at = st.finished_at || now();
+    st.phase = 'done';
+    save();
+    route();
+  }
+
+  // ------------------------------------------------------------ rating screen
+  function buildQuestions() {
+    var host = $('questions');
+    QUESTIONS.forEach(function (q, qi) {
+      var fs = document.createElement('fieldset');
+      fs.className = 'q';
+      fs.id = 'fs-' + q.id;
+      var lg = document.createElement('legend');
+      lg.textContent = fa(qi + 1) + '. ' + q.title;
+      fs.appendChild(lg);
+      var p = document.createElement('p');
+      p.className = 'qtext';
+      p.id = 'qt-' + q.id;
+      p.textContent = q.text;
+      fs.appendChild(p);
+      fs.setAttribute('aria-describedby', 'qt-' + q.id);
+      var opts = document.createElement('div');
+      opts.className = 'opts';
+      SCALE.forEach(function (s) {
+        var lab = document.createElement('label');
+        lab.className = 'opt';
+        var inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = q.id;
+        inp.value = String(s[0]);
+        inp.addEventListener('change', onRate);
+        var span = document.createElement('span');
+        span.textContent = s[1];
+        lab.appendChild(inp);
+        lab.appendChild(span);
+        opts.appendChild(lab);
+      });
+      fs.appendChild(opts);
+      host.appendChild(fs);
+    });
+  }
+  function currentRec() {
+    var c = S.current;
+    return c ? (c.kind === 'training' ? S.state.training[c.idx] : S.state.items[c.idx]) : null;
+  }
+  function mediaSrc(src) {
+    if (S.mediaFiles) {
+      var base = src.split('?')[0].split('/').pop();
+      if (S.mediaFiles[base]) {
+        if (!S.mediaUrls[base]) { S.mediaUrls[base] = URL.createObjectURL(S.mediaFiles[base]); }
+        return S.mediaUrls[base];
+      }
+    }
+    return src;
+  }
+  function showItem(kind, idx) {
+    var list = kind === 'training' ? S.manifest.training : S.manifest.items;
+    var total = list.length;
+    S.current = { kind: kind, idx: idx };
+    var rec = currentRec();
+    if (!rec.shown_at) { rec.shown_at = now(); save(); }
+    $('training-banner').hidden = kind !== 'training';
+    $('h-rate').textContent = (kind === 'training' ? 'نمونهٔ آموزشی ' : 'ویدیوی ') + fa(idx + 1) + ' از ' + fa(total);
+    $('progress').max = total;
+    $('progress').value = idx;
+    $('media-error').hidden = true;
+    var v = $('vid');
+    v.pause();
+    v.src = mediaSrc(list[idx].src);
+    v.load();
+    QUESTIONS.forEach(function (q) {
+      var radios = document.getElementsByName(q.id);
+      for (var i = 0; i < radios.length; i++) { radios[i].checked = (+radios[i].value === rec.ratings[q.id]); }
+    });
+    $('comment').value = rec.comment || '';
+    $('next-btn').textContent = kind === 'training'
+      ? 'ثبت و ادامه'
+      : (idx + 1 === total ? 'ثبت و پایان' : 'ثبت و ویدیوی بعدی');
+    updatePlayUi();
+    updateEnabled();
+    show('scr-rate');
+  }
+  function updatePlayUi() {
+    var v = $('vid'), rec = currentRec(), b = $('play-btn'), st = $('play-status');
+    if (!rec) { return; }
+    if (!v.paused && !v.ended) { b.textContent = '❚❚ توقف'; st.textContent = 'در حال پخش…'; st.className = 'status'; return; }
+    if (v.currentTime > 0 && !v.ended) {
+      b.textContent = '▶ ادامهٔ پخش';
+      st.textContent = 'پخش متوقف شد؛ برای فعال شدن پرسش‌ها ویدیو را تا انتها ببینید.';
+      st.className = 'status';
+      return;
+    }
+    b.textContent = rec.play_count > 0 ? '↻ پخش دوباره' : '▶ پخش ویدیو';
+    if (rec.played_to_end) {
+      st.textContent = 'ویدیو کامل پخش شد؛ اکنون می‌توانید امتیاز دهید.';
+      st.className = 'status ok';
+    } else if (rec.play_count > 0 && v.ended) {
+      st.textContent = 'ویدیو کامل دیده نشد؛ لطفاً دوباره پخش کنید.';
+      st.className = 'status';
+    } else {
+      st.textContent = 'برای فعال شدن پرسش‌ها، ویدیو را تا انتها ببینید.';
+      st.className = 'status';
+    }
+  }
+  function updateEnabled() {
+    var rec = currentRec();
+    if (!rec) { return; }
+    QUESTIONS.forEach(function (q) { $('fs-' + q.id).disabled = !rec.played_to_end; });
+    var allRated = QUESTIONS.every(function (q) { return rec.ratings[q.id] >= 1; });
+    $('next-btn').disabled = !(rec.played_to_end && allRated);
+    $('next-help').textContent = !rec.played_to_end
+      ? 'ابتدا ویدیو را تا انتها ببینید.'
+      : (allRated ? '' : 'به هر سه پرسش پاسخ دهید.');
+  }
+  function onPlay() {
+    var v = $('vid'), rec = currentRec();
+    if (!rec) { return; }
+    if (!v.paused && !v.ended) { v.pause(); updatePlayUi(); return; }
+    if (v.ended || v.currentTime === 0) {
+      try { v.currentTime = 0; } catch (e) { /* not seekable yet */ }
+      rec.play_count += 1;
+      if (!rec.first_play_at) { rec.first_play_at = now(); }
+      save();
+    }
+    var pr = v.play();
+    if (pr && pr.catch) {
+      pr.catch(function () {
+        $('play-status').textContent = 'پخش آغاز نشد؛ دوباره روی دکمهٔ پخش بزنید.';
+      });
+    }
+    updatePlayUi();
+  }
+  function coverage(v) {
+    var d = v.duration;
+    if (!isFinite(d) || d <= 0) { return null; }
+    var sum = 0;
+    for (var i = 0; i < v.played.length; i++) { sum += v.played.end(i) - v.played.start(i); }
+    return Math.min(1, sum / d);
+  }
+  function onEnded() {
+    var v = $('vid'), rec = currentRec();
+    if (!rec) { return; }
+    rec.ended_count += 1;
+    var cov = coverage(v);
+    rec.playback_coverage = cov === null ? null : Math.round(cov * 1000) / 1000;
+    if (cov === null || cov >= MIN_COVERAGE) {
+      if (!rec.played_to_end) { rec.first_end_at = now(); }
+      rec.played_to_end = true;
+    }
+    save();
+    updatePlayUi();
+    updateEnabled();
+  }
+  function onRate(ev) {
+    var rec = currentRec();
+    if (!rec || !rec.played_to_end) { return; }
+    rec.ratings[ev.target.name] = parseInt(ev.target.value, 10);
+    save();
+    updateEnabled();
+  }
+  function onNext(ev) {
+    ev.preventDefault();
+    var rec = currentRec(), st = S.state;
+    if (!rec || $('next-btn').disabled) { return; }
+    $('vid').pause();
+    rec.comment = $('comment').value.trim().slice(0, 1000);
+    rec.rated_at = now();
+    rec.time_on_item_ms = Date.parse(rec.rated_at) - Date.parse(rec.shown_at);
+    if (S.current.kind === 'training') {
+      st.training_index += 1;
+    } else {
+      st.index += 1;
+      var every = +S.manifest.break_every || 0;
+      if (st.index < S.manifest.items.length && every > 0 && st.index % every === 0) {
+        st.phase = 'break';
+        st.breaks.push({ after_position: st.index, started_at: now(), ended_at: null });
+      }
+    }
+    S.current = null;
+    save();
+    route();
+  }
+
+  // ------------------------------------------------------------ export
+  function fileName() {
+    var st = S.state;
+    var safe = String(st.rater_code).replace(/[^A-Za-z0-9-]/g, '_');
+    return 'mos_result_' + safe + '_' + st.manifest_id + (st.completed ? '' : '_partial') + '.json';
+  }
+  function download() {
+    if (!S.state) { return; }
+    save();
+    var out = JSON.parse(JSON.stringify(S.state));
+    out.exported_at = now();
+    out.environment.viewport_at_export = { w: window.innerWidth, h: window.innerHeight };
+    var blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName();
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  // ------------------------------------------------------------ wiring
+  function init() {
+    buildQuestions();
+    $('start-form').addEventListener('submit', onStart);
+    $('consent-box').addEventListener('change', function () {
+      $('consent-btn').disabled = !$('consent-box').checked;
+    });
+    $('consent-btn').addEventListener('click', function () {
+      if (!$('consent-box').checked) { return; }
+      S.state.consent = { given: true, at: now() };
+      S.state.phase = S.manifest.training.length ? 'training' : 'training_done';
+      save();
+      route();
+    });
+    $('play-btn').addEventListener('click', onPlay);
+    $('retry-btn').addEventListener('click', function () {
+      $('media-error').hidden = true;
+      var v = $('vid');
+      v.load();
+    });
+    var v = $('vid');
+    v.addEventListener('ended', onEnded);
+    v.addEventListener('play', updatePlayUi);
+    // 'pause' also fires right before 'ended'; onEnded updates the UI in that case.
+    v.addEventListener('pause', function () { if (!v.ended) { updatePlayUi(); } });
+    v.addEventListener('loadedmetadata', function () {
+      var rec = currentRec();
+      if (rec && isFinite(v.duration)) { rec.media_duration_s = Math.round(v.duration * 1000) / 1000; }
+    });
+    v.addEventListener('error', function () {
+      var rec = currentRec();
+      if (!rec || !v.getAttribute('src')) { return; }
+      rec.media_errors += 1;
+      save();
+      $('media-error').hidden = false;
+    });
+    $('rate-form').addEventListener('submit', onNext);
+    $('download-btn').addEventListener('click', download);
+    $('backup-btn').addEventListener('click', download);
+    $('media-dir').addEventListener('change', function () {
+      var files = this.files || [];
+      S.mediaFiles = {};
+      for (var i = 0; i < files.length; i++) { S.mediaFiles[files[i].name] = files[i]; }
+      $('media-dir-status').textContent = fa(files.length) + ' فایل انتخاب شد.';
+    });
+    var isHttp = /^https?:$/.test(window.location.protocol);
+    $('manifest-help').textContent = isHttp
+      ? 'معمولاً لازم نیست: برنامهٔ ارزیابی با کد شما خودکار بارگذاری می‌شود. فقط اگر هماهنگ‌کننده فایل جداگانه داده است، آن را انتخاب کنید.'
+      : $('manifest-help').textContent;
+    window.addEventListener('beforeunload', function (e) {
+      if (S.state && !S.storageOk && S.state.phase !== 'done') {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+    try { $('h-start').focus(); } catch (e) { /* ignore */ }
+  }
+  init();
+})();
+</script>
+</body>
+</html>
